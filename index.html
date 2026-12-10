@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4eb">
+  <meta name="description" content="Conheça as peças, os materiais e as formas de encomendar no catálogo do grupo.">
+  <title>Catálogo cultural</title>
+  <link rel="stylesheet" href="./estilo.css">
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="wordmark" href="./">Catálogo cultural</a>
+      <div class="top-actions">
+        <a id="contact" class="button secondary" hidden>Contato</a>
+        <button id="show-qr" class="button" type="button" disabled>QR para a feira</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="shell">
+      <p id="loading" class="feedback" role="status">Carregando catálogo…</p>
+      <section id="hero" class="hero" aria-labelledby="group-name" hidden>
+        <div class="hero-copy">
+          <p id="demo" class="demo" hidden>Catálogo de demonstração</p>
+          <h1 id="group-name"></h1>
+          <p id="about"></p>
+          <a href="#pecas" class="button secondary">Conhecer as peças</a>
+        </div>
+        <div id="hero-media" class="hero-media" hidden><img id="hero-image" alt=""></div>
+      </section>
+
+      <section id="pecas" class="collection" aria-labelledby="collection-heading" hidden>
+        <div class="collection-heading">
+          <h2 id="collection-heading">Peças do catálogo</h2>
+          <label class="search"><span>Buscar peças</span><input id="search" type="search" placeholder="Nome, material ou técnica"></label>
+        </div>
+        <div id="categories" class="filters" aria-label="Categorias"></div>
+        <p id="count" class="count" role="status"></p>
+        <div id="grid" class="grid"></div>
+        <p id="empty" class="feedback" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="shell footer" id="footer" hidden>
+    <details id="credits" hidden>
+      <summary>Créditos das fotos de demonstração</summary>
+      <ul id="sources"></ul>
+    </details>
+    <a href="./editor.html">Editar catálogo</a>
+  </footer>
+
+  <dialog id="piece-dialog" class="piece-dialog" aria-labelledby="piece-name">
+    <form method="dialog" class="dialog-top"><button class="close-button" aria-label="Fechar detalhes">Fechar</button></form>
+    <div class="piece-content">
+      <div id="piece-image"></div>
+      <div class="piece-information">
+        <p id="piece-category" class="category"></p>
+        <h2 id="piece-name"></h2>
+        <p id="piece-availability" class="availability"></p>
+        <p id="piece-description"></p>
+        <p id="piece-price" class="price"></p>
+        <a id="piece-contact" class="button" hidden>Consultar esta peça</a>
+        <p id="piece-note" class="hint" hidden></p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="qr-dialog" class="qr-dialog" aria-labelledby="qr-heading">
+    <form method="dialog" class="dialog-top"><button class="close-button" aria-label="Fechar placa">Fechar</button></form>
+    <header class="qr-controls">
+      <h2 id="qr-heading">Placa para a feira</h2>
+      <button id="print" class="button" type="button">Imprimir ou salvar PDF</button>
+    </header>
+    <article class="plaque">
+      <p>Conheça as peças de</p>
+      <h2 id="plaque-name"></h2>
+      <canvas id="qr" role="img" aria-label="QR Code do catálogo"></canvas>
+      <p>Aponte a câmera do celular</p>
+      <a id="plaque-url"></a>
+    </article>
+  </dialog>
+
+  <template id="card-template">
+    <article class="card">
+      <button type="button" class="card-button">
+        <div class="card-image"></div>
+        <div class="card-copy">
+          <p class="category"></p>
+          <h3></h3>
+          <p class="card-status"></p>
+          <p class="price"></p>
+        </div>
+      </button>
+    </article>
+  </template>
+
+  <script src="./assets/qrcode.js"></script>
+  <script type="module" src="./publico.js"></script>
+</body>
+</html>

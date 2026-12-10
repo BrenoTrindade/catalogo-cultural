@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Editar catálogo cultural</title>
+  <link rel="stylesheet" href="./estilo.css">
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="wordmark" href="./">Catálogo cultural</a>
+      <a class="button secondary" href="./">Ver catálogo publicado</a>
+    </div>
+  </header>
+
+  <main class="shell editor-area">
+    <h1>Editar catálogo</h1>
+    <p class="hint">O rascunho fica neste navegador. Publique o arquivo atualizado para que todos possam ver as mudanças.</p>
+    <p id="status" class="notice" role="status"></p>
+    <p id="error" class="error" role="alert"></p>
+
+    <div class="editor-layout">
+      <section class="editor-panel">
+        <h2>Dados do grupo</h2>
+        <form id="group-form">
+          <div class="form-grid">
+            <label>Nome <input id="name" name="name" maxlength="100" required></label>
+            <label>Apresentação <textarea id="description" name="description" maxlength="500"></textarea></label>
+            <label>Link público de contato
+              <input id="contact" name="contact" inputmode="url" placeholder="https://wa.me/…">
+              <span class="hint">Quem abrir uma peça pode consultar o grupo por este link.</span>
+            </label>
+          </div>
+          <button id="save-group" class="button secondary" type="submit" disabled>Salvar dados do grupo</button>
+        </form>
+      </section>
+
+      <section class="editor-panel">
+        <div class="top-actions">
+          <h2>Peças cadastradas</h2>
+          <button id="new" class="button" type="button" disabled>Cadastrar peça</button>
+        </div>
+        <div class="publication">
+          <button class="button secondary" id="remove-demo" type="button" hidden>Remover peças de demonstração</button>
+        </div>
+        <p id="empty" class="hint" hidden>Cadastre a primeira peça do grupo.</p>
+        <ul id="pieces" class="edit-list"></ul>
+      </section>
+    </div>
+
+    <section class="editor-panel publication">
+      <h2>Publicação</h2>
+      <p class="hint">Baixe o arquivo e envie o <strong>catalogo.json</strong> pelo GitHub para atualizar o catálogo público.</p>
+      <div class="button-row">
+        <button id="export" class="button" type="button" disabled>Baixar catalogo.json</button>
+        <a class="button secondary" href="https://github.com/BrenoTrindade/catalogo-cultural/upload/main"
+           target="_blank" rel="noopener noreferrer">Enviar pelo GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="piece-dialog" aria-labelledby="piece-heading">
+    <div class="top-actions">
+      <h2 id="piece-heading">Cadastrar peça</h2>
+      <button id="cancel" class="close-button" type="button">Cancelar</button>
+    </div>
+    <form id="piece-form">
+      <div class="form-grid">
+        <label>Nome <input id="piece-name" name="name" maxlength="100" required></label>
+        <label>Categoria ou técnica
+          <input id="piece-category" name="category" maxlength="45" list="categories" placeholder="Ex.: cerâmica" required>
+        </label>
+        <datalist id="categories"></datalist>
+        <label>Descrição <textarea id="piece-description" name="description" maxlength="700"></textarea></label>
+        <label>Valor em reais (opcional) <input id="piece-price" name="price" inputmode="decimal" maxlength="12" placeholder="Ex.: 49,90"></label>
+        <label>Disponibilidade
+          <select id="piece-availability" name="availability">
+            <option value="disponivel">Disponível</option>
+            <option value="encomenda">Sob encomenda</option>
+            <option value="indisponivel">Indisponível</option>
+          </select>
+        </label>
+        <label>Foto (opcional)
+          <input id="piece-photo" type="file" accept="image/webp,image/jpeg,image/png" aria-describedby="photo-help">
+          <span id="photo-help" class="hint">JPG, PNG ou WebP, até 10 MB.</span>
+        </label>
+        <div id="photo-preview"></div>
+      </div>
+      <p id="piece-error" class="error" role="alert"></p>
+      <div class="button-row">
+        <button id="save-piece" class="button" type="submit">Salvar peça</button>
+        <button id="remove-piece" class="button secondary danger" type="button" hidden>Excluir peça</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./editor.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "demo": true,
+  "group": {
+    "name": "Feito de Perto",
+    "description": "Cerâmica, cestaria e crochê em um catálogo para quem quer conhecer de perto o trabalho feito à mão.",
+    "contact": ""
+  },
+  "pieces": [
+    {
+      "id": "canecas-de-ceramica",
+      "name": "Canecas esmaltadas",
+      "category": "Cerâmica",
+      "availability": "encomenda",
+      "price": 58,
+      "description": "Canecas de cerâmica com acabamento esmaltado.",
+      "photo": "./assets/ceramica.webp",
+      "credit": {
+        "author": "Liina Potter (Liinbean)",
+        "source": "https://commons.wikimedia.org/wiki/File:Handmade_Ceramic_Mugs_(made_and_photographed_by_Liina_Potter).jpg"
+      }
+    },
+    {
+      "id": "cestas-de-fibra",
+      "name": "Cestas de fibra de bananeira",
+      "category": "Cestaria",
+      "availability": "disponivel",
+      "price": 70,
+      "description": "Cestas trançadas com fibra de bananeira.",
+      "photo": "./assets/cestaria.webp",
+      "credit": {
+        "author": "Nabunje Leticia",
+        "source": "https://commons.wikimedia.org/wiki/File:Banana_Fiber_Woven_Baskets_and_Handcrafted_Bag.jpg"
+      }
+    },
+    {
+      "id": "bolsa-em-croche",
+      "name": "Bolsa em crochê",
+      "category": "Crochê",
+      "availability": "encomenda",
+      "price": null,
+      "description": "Bolsa em crochê com desenhos em cores contrastantes.",
+      "photo": "./assets/croche.webp",
+      "credit": {
+        "author": "Valki77",
+        "source": "https://commons.wikimedia.org/wiki/File:Torba_wykonana_p%C3%B3%C5%82s%C5%82upkami_technik%C4%85_szyde%C5%82kowania_gobelinowego_metod%C4%85_fair_isle._02.jpg"
+      }
+    }
+  ]
+}
