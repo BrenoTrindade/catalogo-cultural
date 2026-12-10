@@ -1,49 +1,164 @@
 {
-  "demo": true,
+  "demo": false,
   "group": {
     "name": "Feito de Perto",
-    "description": "Cerâmica, cestaria e crochê em um catálogo para quem quer conhecer de perto o trabalho feito à mão.",
+    "description": "Encontre peças de artesanato brasileiro e consulte cada item no site da loja ou do ateliê.",
     "contact": ""
   },
+  "cover": {
+    "name": "Artesanato nordestino",
+    "photo": "./assets/feira-de-artesanato.webp",
+    "caption": "Artesanato nordestino · foto ilustrativa",
+    "credit": {
+      "author": "Keila Sousa",
+      "source": "https://commons.wikimedia.org/wiki/File:ARTESANATO_NORDESTINO.jpg"
+    }
+  },
+  "stores": [
+    {
+      "id": "tucum-brasil",
+      "name": "Tucum Brasil",
+      "description": "Arte e joias de povos indígenas",
+      "website": "https://tucumbrasil.com/"
+    },
+    {
+      "id": "barro-ceramica",
+      "name": "BARRO Cerâmica",
+      "location": "São Paulo, SP",
+      "description": "Cerâmica utilitária e decorativa",
+      "website": "https://ceramicabarro.com.br/loja/"
+    },
+    {
+      "id": "ponto-e-arte",
+      "name": "Ponto e Arte",
+      "location": "Salvador, BA",
+      "description": "Crochê para mesa posta e decoração",
+      "website": "https://lojadeartesanato.com.br/pontoearte"
+    },
+    {
+      "id": "cidfeitoamao",
+      "name": "Cidfeitoamao",
+      "location": "Belo Horizonte, MG",
+      "description": "Bolsas e peças de mesa em crochê",
+      "website": "https://lojadeartesanato.com.br/cidfeitoamao"
+    },
+    {
+      "id": "atelier-solange-cardoso",
+      "name": "Atelier Solange Cardoso",
+      "description": "Bordados personalizados em bastidor",
+      "website": "https://artesanou.com.br/loja/atelier-solange-cardoso"
+    }
+  ],
   "pieces": [
     {
-      "id": "canecas-de-ceramica",
-      "name": "Canecas esmaltadas",
-      "category": "Cerâmica",
-      "availability": "encomenda",
-      "price": 58,
-      "description": "Canecas de cerâmica com acabamento esmaltado.",
-      "photo": "./assets/ceramica.webp",
-      "credit": {
-        "author": "Liina Potter (Liinbean)",
-        "source": "https://commons.wikimedia.org/wiki/File:Handmade_Ceramic_Mugs_(made_and_photographed_by_Liina_Potter).jpg"
-      }
-    },
-    {
-      "id": "cestas-de-fibra",
-      "name": "Cestas de fibra de bananeira",
+      "id": "cesto-wii-yanomami",
+      "storeId": "tucum-brasil",
+      "name": "Cesto Wii Yanomami",
       "category": "Cestaria",
-      "availability": "disponivel",
-      "price": 70,
-      "description": "Cestas trançadas com fibra de bananeira.",
-      "photo": "./assets/cestaria.webp",
-      "credit": {
-        "author": "Nabunje Leticia",
-        "source": "https://commons.wikimedia.org/wiki/File:Banana_Fiber_Woven_Baskets_and_Handcrafted_Bag.jpg"
-      }
+      "availability": "consulte",
+      "price": null,
+      "description": "Cesto de fibras naturais feito à mão por mulheres do povo Yanomami.",
+      "photo": "",
+      "source": "https://tucumbrasil.com/products/cesto-wii-yanomami-80"
     },
     {
-      "id": "bolsa-em-croche",
-      "name": "Bolsa em crochê",
-      "category": "Crochê",
-      "availability": "encomenda",
+      "id": "caneca-azul",
+      "storeId": "barro-ceramica",
+      "name": "Caneca Azul",
+      "category": "Cerâmica",
+      "availability": "consulte",
       "price": null,
-      "description": "Bolsa em crochê com desenhos em cores contrastantes.",
-      "photo": "./assets/croche.webp",
-      "credit": {
-        "author": "Valki77",
-        "source": "https://commons.wikimedia.org/wiki/File:Torba_wykonana_p%C3%B3%C5%82s%C5%82upkami_technik%C4%85_szyde%C5%82kowania_gobelinowego_metod%C4%85_fair_isle._02.jpg"
-      }
+      "description": "Caneca azul da linha de cerâmica utilitária do ateliê.",
+      "photo": "",
+      "source": "https://ceramicabarro.com.br/loja/para-beber/caneca-azul-2/"
+    },
+    {
+      "id": "bordado-de-fotografia",
+      "storeId": "atelier-solange-cardoso",
+      "name": "Bordado a partir de fotografia",
+      "category": "Bordado",
+      "availability": "consulte",
+      "price": null,
+      "description": "Bordado personalizado feito a partir de uma fotografia.",
+      "photo": "",
+      "source": "https://artesanou.com.br/produto/atelier-solange-cardoso/bordado-a-partir-de-fotografia--eternize-seus-momentos-7475/MTY4Njc2MQ=="
+    },
+    {
+      "id": "bolsa-cintia",
+      "storeId": "cidfeitoamao",
+      "name": "Bolsa Cíntia",
+      "category": "Crochê",
+      "availability": "consulte",
+      "price": null,
+      "description": "Bolsa de mão confeccionada em crochê com fio náutico.",
+      "photo": "",
+      "source": "https://lojadeartesanato.com.br/cidfeitoamao/produto/bolsa-cintia"
+    },
+    {
+      "id": "sousplat-branco-dourado",
+      "storeId": "ponto-e-arte",
+      "name": "Sousplat de crochê branco e dourado",
+      "category": "Crochê",
+      "availability": "consulte",
+      "price": null,
+      "description": "Sousplat feito à mão para mesa posta, em branco com detalhe dourado.",
+      "photo": "",
+      "source": "https://lojadeartesanato.com.br/pontoearte/produto/sousplat-de-croche-branco-com-fio-dourado-mesa-posta-de-natal-e-reveillon"
+    },
+    {
+      "id": "vela-ceramica-waura",
+      "storeId": "tucum-brasil",
+      "name": "Vela aromática na cerâmica Waurá",
+      "category": "Cerâmica",
+      "availability": "consulte",
+      "price": null,
+      "description": "Vela aromática em recipiente de cerâmica feito por artesãs do povo Waurá.",
+      "photo": "",
+      "source": "https://tucumbrasil.com/products/pote-de-ceramica-waura-9"
+    },
+    {
+      "id": "cumbuca-ocre",
+      "storeId": "barro-ceramica",
+      "name": "Cumbuca ocre pinceladas",
+      "category": "Cerâmica",
+      "availability": "consulte",
+      "price": null,
+      "description": "Cumbuca de cerâmica em tom ocre com acabamento pincelado.",
+      "photo": "",
+      "source": "https://ceramicabarro.com.br/loja/para-servir/cumbuca-mostarda/"
+    },
+    {
+      "id": "bordado-coracao-com-flores",
+      "storeId": "atelier-solange-cardoso",
+      "name": "Bordado em bastidor: coração com flores",
+      "category": "Bordado",
+      "availability": "consulte",
+      "price": null,
+      "description": "Bordado em bastidor com desenho de coração anatômico e flores.",
+      "photo": "",
+      "source": "https://artesanou.com.br/produto/atelier-solange-cardoso/bordado-em-bastidor--coracao-humano-com-flores--frase-exclusiva-6365/MTY5NjU4Mw=="
+    },
+    {
+      "id": "sousplat-margarida",
+      "storeId": "cidfeitoamao",
+      "name": "Sousplat Margarida",
+      "category": "Crochê",
+      "availability": "consulte",
+      "price": null,
+      "description": "Sousplat redondo de crochê com borda em pétalas, em fio de poliéster.",
+      "photo": "",
+      "source": "https://lojadeartesanato.com.br/cidfeitoamao/produto/sousplat-margarida"
+    },
+    {
+      "id": "centro-de-mesa-coracoes-alados",
+      "storeId": "ponto-e-arte",
+      "name": "Centro de mesa Corações Alados",
+      "category": "Crochê",
+      "availability": "consulte",
+      "price": null,
+      "description": "Centro de mesa em crochê com desenho de corações e cerca de 90 cm de diâmetro.",
+      "photo": "",
+      "source": "https://lojadeartesanato.com.br/pontoearte/produto/centro-de-mesa-de-croche-coracoes-alados-90-cm-artesanal"
     }
   ]
 }

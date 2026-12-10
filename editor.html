@@ -23,14 +23,14 @@
 
     <div class="editor-layout">
       <section class="editor-panel">
-        <h2>Dados do grupo</h2>
+        <h2>Dados do catálogo</h2>
         <form id="group-form">
           <div class="form-grid">
             <label>Nome <input id="name" name="name" maxlength="100" required></label>
             <label>Apresentação <textarea id="description" name="description" maxlength="500"></textarea></label>
             <label>Link público de contato
               <input id="contact" name="contact" inputmode="url" placeholder="https://wa.me/…">
-              <span class="hint">Quem abrir uma peça pode consultar o grupo por este link.</span>
+              <span class="hint">Usado em catálogos com um canal de contato em comum.</span>
             </label>
           </div>
           <button id="save-group" class="button secondary" type="submit" disabled>Salvar dados do grupo</button>
@@ -51,12 +51,22 @@
     </div>
 
     <section class="editor-panel publication">
+      <div class="top-actions">
+        <h2>Lojas e ateliês</h2>
+        <button id="new-store" class="button" type="button" disabled>Cadastrar loja</button>
+      </div>
+      <p id="stores-empty" class="hint" hidden>Nenhuma loja cadastrada.</p>
+      <ul id="stores" class="edit-list store-edit-list"></ul>
+    </section>
+
+    <section class="editor-panel publication">
       <h2>Publicação</h2>
       <p class="hint">Baixe o arquivo e envie o <strong>catalogo.json</strong> pelo GitHub para atualizar o catálogo público.</p>
       <div class="button-row">
         <button id="export" class="button" type="button" disabled>Baixar catalogo.json</button>
         <a class="button secondary" href="https://github.com/BrenoTrindade/catalogo-cultural/upload/main"
            target="_blank" rel="noopener noreferrer">Enviar pelo GitHub</a>
+        <button id="reload" class="button secondary" type="button" disabled>Carregar catálogo publicado</button>
       </div>
     </section>
   </main>
@@ -73,6 +83,8 @@
           <input id="piece-category" name="category" maxlength="45" list="categories" placeholder="Ex.: cerâmica" required>
         </label>
         <datalist id="categories"></datalist>
+        <label>Loja <select id="piece-store" name="storeId"><option value="">Sem loja vinculada</option></select></label>
+        <label>Link da peça na loja <input id="piece-source" name="source" inputmode="url"></label>
         <label>Descrição <textarea id="piece-description" name="description" maxlength="700"></textarea></label>
         <label>Valor em reais (opcional) <input id="piece-price" name="price" inputmode="decimal" maxlength="12" placeholder="Ex.: 49,90"></label>
         <label>Disponibilidade
@@ -80,6 +92,7 @@
             <option value="disponivel">Disponível</option>
             <option value="encomenda">Sob encomenda</option>
             <option value="indisponivel">Indisponível</option>
+            <option value="consulte">Consulte a loja</option>
           </select>
         </label>
         <label>Foto (opcional)
@@ -92,6 +105,27 @@
       <div class="button-row">
         <button id="save-piece" class="button" type="submit">Salvar peça</button>
         <button id="remove-piece" class="button secondary danger" type="button" hidden>Excluir peça</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="store-dialog" aria-labelledby="store-heading">
+    <div class="top-actions">
+      <h2 id="store-heading">Cadastrar loja</h2>
+      <button id="store-cancel" class="close-button" type="button">Cancelar</button>
+    </div>
+    <form id="store-form">
+      <div class="form-grid">
+        <label>Nome <input id="store-name" name="name" maxlength="100" required></label>
+        <label>Site da loja <input id="store-website" name="website" inputmode="url" required></label>
+        <label>Cidade e estado (opcional) <input id="store-location" name="location" maxlength="100"></label>
+        <label>Especialidade (opcional) <input id="store-description" name="description" maxlength="150"></label>
+        <label>Link de contato (opcional) <input id="store-contact" name="contact" inputmode="url"></label>
+      </div>
+      <p id="store-error" class="error" role="alert"></p>
+      <div class="button-row">
+        <button id="save-store" class="button" type="submit">Salvar loja</button>
+        <button id="remove-store" class="button secondary danger" type="button" hidden>Excluir loja</button>
       </div>
     </form>
   </dialog>

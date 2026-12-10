@@ -29,13 +29,24 @@
           <p id="about"></p>
           <a href="#pecas" class="button secondary">Conhecer as peças</a>
         </div>
-        <div id="hero-media" class="hero-media" hidden><img id="hero-image" alt=""></div>
+        <figure id="hero-media" class="hero-media" hidden>
+          <img id="hero-image" alt="">
+          <figcaption id="hero-caption" hidden></figcaption>
+        </figure>
+      </section>
+
+      <section id="lojas" class="stores" aria-labelledby="stores-heading" hidden>
+        <h2 id="stores-heading">Lojas e ateliês</h2>
+        <div id="stores" class="store-grid"></div>
       </section>
 
       <section id="pecas" class="collection" aria-labelledby="collection-heading" hidden>
         <div class="collection-heading">
           <h2 id="collection-heading">Peças do catálogo</h2>
-          <label class="search"><span>Buscar peças</span><input id="search" type="search" placeholder="Nome, material ou técnica"></label>
+          <div class="collection-controls">
+            <label class="search"><span>Buscar peças</span><input id="search" type="search" placeholder="Nome, material ou técnica"></label>
+            <label id="store-field" class="search store-filter" hidden><span>Loja</span><select id="store-filter" aria-controls="grid"></select></label>
+          </div>
         </div>
         <div id="categories" class="filters" aria-label="Categorias"></div>
         <p id="count" class="count" role="status"></p>
@@ -47,7 +58,7 @@
 
   <footer class="shell footer" id="footer" hidden>
     <details id="credits" hidden>
-      <summary>Créditos das fotos de demonstração</summary>
+      <summary>Créditos das imagens</summary>
       <ul id="sources"></ul>
     </details>
     <a href="./editor.html">Editar catálogo</a>
@@ -60,9 +71,11 @@
       <div class="piece-information">
         <p id="piece-category" class="category"></p>
         <h2 id="piece-name"></h2>
+        <p id="piece-store" class="piece-store" hidden></p>
         <p id="piece-availability" class="availability"></p>
         <p id="piece-description"></p>
         <p id="piece-price" class="price"></p>
+        <a id="piece-source" class="button" hidden>Ver na loja</a>
         <a id="piece-contact" class="button" hidden>Consultar esta peça</a>
         <p id="piece-note" class="hint" hidden></p>
       </div>
@@ -91,6 +104,7 @@
         <div class="card-copy">
           <p class="category"></p>
           <h3></h3>
+          <p class="card-store" hidden></p>
           <p class="card-status"></p>
           <p class="price"></p>
         </div>

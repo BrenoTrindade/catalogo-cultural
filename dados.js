@@ -2,6 +2,7 @@ export const availabilityLabels = {
   disponivel: "Disponível",
   encomenda: "Sob encomenda",
   indisponivel: "Indisponível",
+  consulte: "Consulte a loja",
 };
 
 const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });

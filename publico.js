@@ -4,12 +4,14 @@ const id = (name) => document.getElementById(name);
 const qrDialog = id("qr-dialog");
 const pieceDialog = id("piece-dialog");
 const search = id("search");
+const storeFilter = id("store-filter");
 const categories = id("categories");
 const listing = id("grid");
 const cardTemplate = id("card-template");
 
 let catalogue;
 let selectedCategory = "";
+let stores = new Map();
 
 function safeLink(element, address) {
   element.href = address;
@@ -22,7 +24,13 @@ function setImage(container, piece, eager = false) {
 }
 
 function viewPiece(piece) {
-  setImage(id("piece-image"), piece, true);
+  const image = id("piece-image");
+  image.hidden = !validImage(piece.photo);
+  if (!image.hidden) setImage(image, piece, true);
+  const store = stores.get(piece.storeId);
+  const origin = id("piece-store");
+  origin.textContent = store?.name || "";
+  origin.hidden = !store;
   id("piece-category").textContent = piece.category;
   id("piece-name").textContent = piece.name;
   id("piece-description").textContent = piece.description || "";
@@ -30,12 +38,18 @@ function viewPiece(piece) {
   id("piece-availability").textContent = availabilityLabels[piece.availability] || "";
   id("piece-availability").dataset.status = piece.availability;
   id("piece-price").textContent = priceLabel(piece.price);
+  id("piece-price").hidden = piece.price === null && Boolean(piece.source);
+
+  const source = id("piece-source");
+  source.hidden = !piece.source;
+  if (piece.source) safeLink(source, publicLink(piece.source));
 
   const contact = id("piece-contact");
   const note = id("piece-note");
-  contact.hidden = !catalogue.group.contact || piece.availability === "indisponivel";
-  note.hidden = !contact.hidden;
-  if (!contact.hidden) safeLink(contact, contactForPiece(catalogue.group.contact, piece.name));
+  const contactAddress = store?.contact || catalogue.group.contact;
+  contact.hidden = !contactAddress || piece.availability === "indisponivel" || Boolean(piece.source);
+  note.hidden = !contact.hidden || Boolean(piece.source);
+  if (!contact.hidden) safeLink(contact, contactForPiece(contactAddress, piece.name));
   if (!note.hidden) {
     note.textContent = piece.availability === "indisponivel"
       ? "Esta peça está indisponível no momento."
@@ -47,10 +61,17 @@ function viewPiece(piece) {
 
 function pieceCard(piece) {
   const card = cardTemplate.content.firstElementChild.cloneNode(true);
-  setImage(card.querySelector(".card-image"), piece);
+  const image = card.querySelector(".card-image");
+  image.hidden = !validImage(piece.photo);
+  if (!image.hidden) setImage(image, piece);
   card.querySelector(".category").textContent = piece.category;
   card.querySelector("h3").textContent = piece.name;
-  card.querySelector(".price").textContent = priceLabel(piece.price);
+  const origin = card.querySelector(".card-store");
+  origin.textContent = stores.get(piece.storeId)?.name || "";
+  origin.hidden = !origin.textContent;
+  const price = card.querySelector(".price");
+  price.textContent = priceLabel(piece.price);
+  price.hidden = piece.price === null && Boolean(piece.source);
   const availability = card.querySelector(".card-status");
   availability.textContent = availabilityLabels[piece.availability] || "";
   availability.dataset.status = piece.availability;
@@ -64,8 +85,10 @@ function pieceCard(piece) {
 function renderGrid() {
   const query = searchable(search.value.trim());
   const visible = catalogue.pieces.filter((piece) => {
-    const searchableText = searchable([piece.name, piece.category, piece.description].join(" "));
-    return (!selectedCategory || piece.category === selectedCategory) && searchableText.includes(query);
+    const searchableText = searchable([piece.name, piece.category, piece.description, stores.get(piece.storeId)?.name].join(" "));
+    return (!storeFilter.value || storeFilter.value === piece.storeId)
+      && (!selectedCategory || piece.category === selectedCategory)
+      && searchableText.includes(query);
   });
 
   const empty = id("empty");
@@ -76,8 +99,11 @@ function renderGrid() {
 }
 
 function renderFilters() {
-  const available = [...new Set(catalogue.pieces.map((piece) => piece.category))].sort((first, second) => first.localeCompare(second, "pt-BR"));
+  const pieces = catalogue.pieces.filter((piece) => !storeFilter.value || piece.storeId === storeFilter.value);
+  const available = [...new Set(pieces.map((piece) => piece.category))].sort((first, second) => first.localeCompare(second, "pt-BR"));
+  if (!available.includes(selectedCategory)) selectedCategory = "";
   categories.hidden = available.length === 0;
+  categories.replaceChildren();
   for (const category of ["", ...available]) {
     const button = document.createElement("button");
     button.type = "button";
@@ -94,8 +120,52 @@ function renderFilters() {
   }
 }
 
+function selectStore() {
+  renderFilters();
+  renderGrid();
+}
+
+function renderStores() {
+  if (!stores.size) return;
+
+  storeFilter.add(new Option("Todas as lojas", ""));
+  for (const store of stores.values()) {
+    storeFilter.add(new Option(store.name, store.id));
+    const card = document.createElement("article");
+    card.className = "store-card";
+    const title = document.createElement("h3");
+    title.textContent = store.name;
+    const description = document.createElement("p");
+    description.textContent = [store.location, store.description].filter(Boolean).join(" · ");
+    const actions = document.createElement("div");
+    actions.className = "store-actions";
+    const pieces = document.createElement("button");
+    pieces.type = "button";
+    pieces.textContent = "Ver peças";
+    pieces.disabled = !catalogue.pieces.some((piece) => piece.storeId === store.id);
+    pieces.setAttribute("aria-label", "Ver peças de " + store.name);
+    pieces.addEventListener("click", () => {
+      storeFilter.value = store.id;
+      search.value = "";
+      selectedCategory = "";
+      selectStore();
+      storeFilter.focus();
+      id("pecas").scrollIntoView();
+    });
+    const website = document.createElement("a");
+    website.textContent = "Site da loja";
+    website.setAttribute("aria-label", "Site de " + store.name);
+    safeLink(website, publicLink(store.website));
+    actions.append(pieces, website);
+    card.append(title, description, actions);
+    id("stores").append(card);
+  }
+  id("lojas").hidden = false;
+  id("store-field").hidden = false;
+}
+
 function renderCredits() {
-  const photos = catalogue.pieces.filter((piece) => piece.credit?.source);
+  const photos = [catalogue.cover, ...catalogue.pieces].filter((entry) => entry?.credit?.source);
   if (photos.length === 0) return;
 
   for (const { name, credit } of photos) {
@@ -144,15 +214,18 @@ async function start() {
     catalogue = await loadCatalog();
     catalogue.group.contact = publicLink(catalogue.group.contact || "");
     const { group, pieces } = catalogue;
+    stores = new Map((catalogue.stores || []).map((store) => [store.id, store]));
     document.title = group.name + " | Catálogo cultural";
     id("group-name").textContent = group.name;
     id("about").textContent = group.description || "";
     id("about").hidden = !group.description;
     id("demo").hidden = !catalogue.demo;
-    const cover = pieces.find((piece) => validImage(piece.photo));
+    const cover = catalogue.cover || pieces.find((piece) => validImage(piece.photo));
     if (cover) {
       id("hero-image").src = cover.photo;
       id("hero-image").alt = cover.name;
+      id("hero-caption").textContent = cover.caption || "";
+      id("hero-caption").hidden = !cover.caption;
       id("hero-media").hidden = false;
     }
     if (group.contact) {
@@ -160,6 +233,7 @@ async function start() {
       id("contact").hidden = false;
     }
 
+    renderStores();
     renderFilters();
     renderGrid();
     renderCredits();
@@ -172,6 +246,7 @@ async function start() {
 }
 
 search.addEventListener("input", renderGrid);
+storeFilter.addEventListener("change", selectStore);
 id("show-qr").addEventListener("click", renderPlaque);
 id("print").addEventListener("click", () => window.print());
 start();
