@@ -191,6 +191,7 @@ function renderEvents(events = []) {
     id("events").append(card);
   }
   id("eventos").hidden = events.length === 0;
+  id("events-link").hidden = events.length === 0;
 }
 
 function renderCredits() {
