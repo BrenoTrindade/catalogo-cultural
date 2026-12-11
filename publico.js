@@ -35,14 +35,19 @@ function viewPiece(piece) {
   id("piece-name").textContent = piece.name;
   id("piece-description").textContent = piece.description || "";
   id("piece-description").hidden = !piece.description;
-  id("piece-availability").textContent = availabilityLabels[piece.availability] || "";
-  id("piece-availability").dataset.status = piece.availability;
+  const availability = id("piece-availability");
+  availability.textContent = availabilityLabels[piece.availability] || "";
+  availability.hidden = !availability.textContent;
+  availability.dataset.status = piece.availability;
   id("piece-price").textContent = priceLabel(piece.price);
   id("piece-price").hidden = piece.price === null && Boolean(piece.source);
 
   const source = id("piece-source");
   source.hidden = !piece.source;
-  if (piece.source) safeLink(source, publicLink(piece.source));
+  if (piece.source) {
+    source.textContent = piece.sourceLabel || "Ver na loja";
+    safeLink(source, publicLink(piece.source));
+  }
 
   const contact = id("piece-contact");
   const note = id("piece-note");
@@ -74,6 +79,7 @@ function pieceCard(piece) {
   price.hidden = piece.price === null && Boolean(piece.source);
   const availability = card.querySelector(".card-status");
   availability.textContent = availabilityLabels[piece.availability] || "";
+  availability.hidden = !availability.textContent;
   availability.dataset.status = piece.availability;
 
   const button = card.querySelector("button");
@@ -128,7 +134,7 @@ function selectStore() {
 function renderStores() {
   if (!stores.size) return;
 
-  storeFilter.add(new Option("Todas as lojas", ""));
+  storeFilter.add(new Option("Todos", ""));
   for (const store of stores.values()) {
     storeFilter.add(new Option(store.name, store.id));
     const card = document.createElement("article");
@@ -153,8 +159,8 @@ function renderStores() {
       id("pecas").scrollIntoView();
     });
     const website = document.createElement("a");
-    website.textContent = "Site da loja";
-    website.setAttribute("aria-label", "Site de " + store.name);
+    website.textContent = store.websiteLabel || "Site";
+    website.setAttribute("aria-label", website.textContent + " — " + store.name);
     safeLink(website, publicLink(store.website));
     actions.append(pieces, website);
     card.append(title, description, actions);
@@ -162,6 +168,29 @@ function renderStores() {
   }
   id("lojas").hidden = false;
   id("store-field").hidden = false;
+}
+
+function renderEvents(events = []) {
+  for (const event of events) {
+    const card = document.createElement("article");
+    card.className = "store-card";
+    const title = document.createElement("h3");
+    title.textContent = event.name;
+    const schedule = document.createElement("p");
+    schedule.className = "event-schedule";
+    schedule.textContent = event.schedule;
+    const location = document.createElement("p");
+    location.textContent = event.location;
+    const description = document.createElement("p");
+    description.textContent = event.description;
+    const official = document.createElement("a");
+    official.className = "event-link";
+    official.textContent = "Ver programação oficial";
+    safeLink(official, publicLink(event.source));
+    card.append(title, schedule, location, description, official);
+    id("events").append(card);
+  }
+  id("eventos").hidden = events.length === 0;
 }
 
 function renderCredits() {
@@ -173,9 +202,10 @@ function renderCredits() {
     const source = document.createElement("a");
     const license = document.createElement("a");
     source.textContent = name + " · " + credit.author;
-    license.textContent = "CC BY-SA 4.0";
+    const version = credit.license === "3.0" ? "3.0" : "4.0";
+    license.textContent = "CC BY-SA " + version;
     safeLink(source, publicLink(credit.source));
-    safeLink(license, "https://creativecommons.org/licenses/by-sa/4.0/");
+    safeLink(license, "https://creativecommons.org/licenses/by-sa/" + version + "/");
     caption.append(source, " (", license, ", imagem redimensionada e exibida com recorte)");
     id("sources").append(caption);
   }
@@ -204,6 +234,8 @@ function renderPlaque() {
   }
 
   id("plaque-name").textContent = catalogue.group.name;
+  id("plaque-location").textContent = catalogue.group.location || "";
+  id("plaque-location").hidden = !catalogue.group.location;
   id("plaque-url").textContent = address;
   id("plaque-url").href = address;
   qrDialog.showModal();
@@ -217,6 +249,8 @@ async function start() {
     stores = new Map((catalogue.stores || []).map((store) => [store.id, store]));
     document.title = group.name + " | Catálogo cultural";
     id("group-name").textContent = group.name;
+    id("location").textContent = group.location || "";
+    id("location").hidden = !group.location;
     id("about").textContent = group.description || "";
     id("about").hidden = !group.description;
     id("demo").hidden = !catalogue.demo;
@@ -237,6 +271,7 @@ async function start() {
     renderFilters();
     renderGrid();
     renderCredits();
+    renderEvents(catalogue.events);
     for (const element of ["hero", "pecas", "footer"]) id(element).hidden = false;
     id("loading").hidden = true;
     id("show-qr").disabled = false;

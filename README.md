@@ -1,6 +1,6 @@
 # Catálogo cultural
 
-Site estático para divulgar peças de artesanato. O catálogo público tem busca por nome, categoria, loja e descrição, detalhes da peça, links para as lojas e uma placa pronta para impressão com QR Code do site.
+Vitrine digital de artesanato da Serra, no Espírito Santo. O catálogo reúne artesãos e ateliês, exemplos documentados de peças e técnicas e programação cultural local. A busca e os filtros permitem encontrar peças e abrir as fontes públicas. A placa para impressão tem um QR Code para o endereço público.
 
 ## Atualizar o conteúdo
 
@@ -15,4 +15,4 @@ Para ver o site localmente, execute `python -m http.server 8000` na pasta do pro
 ## Créditos
 
 - QR Code gerado com [qrcode-generator 2.0.4](https://www.npmjs.com/package/qrcode-generator), de Kazuhiko Arase, licença MIT.
-- A foto de capa é do Wikimedia Commons e foi redimensionada. Os créditos e a licença aparecem no rodapé. Cada peça aponta para a página pública da própria loja, onde o visitante pode verificar preços e disponibilidade.
+- A foto de capa é de Ricardo Freitas, via Wikimedia Commons, sob CC BY-SA 3.0. Foi redimensionada e é exibida com recorte. As peças apontam para suas fontes públicas. As entradas da agenda apontam para a programação oficial da Prefeitura da Serra.

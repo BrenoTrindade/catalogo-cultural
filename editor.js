@@ -46,7 +46,7 @@ function setNotice(message) {
 }
 
 function setGroupFields() {
-  for (const field of ["name", "description", "contact"]) {
+  for (const field of ["name", "location", "description", "contact"]) {
     groupForm.elements[field].value = data.group[field] || "";
   }
 }
@@ -66,7 +66,7 @@ function readGroupFields() {
 
   const contact = validatedLink(values.contact, "Informe um endereço válido para o contato, como https://wa.me/…");
 
-  return { name, description: values.description.trim(), contact };
+  return { name, location: values.location.trim(), description: values.description.trim(), contact };
 }
 
 function reopenPiece(piece) {
@@ -102,7 +102,8 @@ function renderPieces() {
     title.textContent = piece.name;
     meta.className = "hint";
     const storeName = data.stores?.find((store) => store.id === piece.storeId)?.name;
-    meta.textContent = [piece.category, storeName, availabilityLabels[piece.availability], priceLabel(piece.price)].filter(Boolean).join(" · ");
+    const price = piece.price === null && piece.source ? "" : priceLabel(piece.price);
+    meta.textContent = [piece.category, storeName, availabilityLabels[piece.availability], price].filter(Boolean).join(" · ");
     button.className = "button secondary";
     button.type = "button";
     button.textContent = "Editar";
@@ -243,6 +244,7 @@ pieceForm.addEventListener("submit", (event) => {
     const source = validatedLink(values.source, "Informe um link válido para a página da peça.");
     const file = photoInput.files[0];
     const piece = {
+      ...editing,
       id: editing?.id ?? crypto.randomUUID(),
       name,
       category,
@@ -253,7 +255,7 @@ pieceForm.addEventListener("submit", (event) => {
       price,
       photo: file ? await thumbnail(file) : editing?.photo || "",
     };
-    if (!file && editing?.credit) piece.credit = editing.credit;
+    if (file) delete piece.credit;
     return editing
       ? data.pieces.map((current) => current.id === editing.id ? piece : current)
       : [...data.pieces, piece];
@@ -269,6 +271,7 @@ storeForm.addEventListener("submit", (event) => {
     const contact = validatedLink(values.contact, "Informe um endereço válido para o contato da loja.");
     if (!name || !website) throw new Error("Preencha o nome e o site da loja.");
     const store = {
+      ...editingStore,
       id: editingStore?.id ?? crypto.randomUUID(),
       name,
       website,

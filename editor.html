@@ -27,6 +27,7 @@
         <form id="group-form">
           <div class="form-grid">
             <label>Nome <input id="name" name="name" maxlength="100" required></label>
+            <label>Localidade (opcional) <input id="location" name="location" maxlength="120"></label>
             <label>Apresentação <textarea id="description" name="description" maxlength="500"></textarea></label>
             <label>Link público de contato
               <input id="contact" name="contact" inputmode="url" placeholder="https://wa.me/…">
@@ -89,6 +90,7 @@
         <label>Valor em reais (opcional) <input id="piece-price" name="price" inputmode="decimal" maxlength="12" placeholder="Ex.: 49,90"></label>
         <label>Disponibilidade
           <select id="piece-availability" name="availability">
+            <option value="">Sem informação pública</option>
             <option value="disponivel">Disponível</option>
             <option value="encomenda">Sob encomenda</option>
             <option value="indisponivel">Indisponível</option>

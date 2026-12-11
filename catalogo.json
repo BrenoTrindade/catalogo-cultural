@@ -1,164 +1,162 @@
 {
-  "demo": false,
   "group": {
-    "name": "Feito de Perto",
-    "description": "Encontre peças de artesanato brasileiro e consulte cada item no site da loja ou do ateliê.",
+    "name": "Artesanato da Serra",
+    "location": "Serra, Espírito Santo",
+    "description": "Uma vitrine de peças e técnicas de artesãos serranos. Explore os ateliês de Jacaraípe e os espaços de artesanato da cidade.",
     "contact": ""
   },
   "cover": {
-    "name": "Artesanato nordestino",
-    "photo": "./assets/feira-de-artesanato.webp",
-    "caption": "Artesanato nordestino · foto ilustrativa",
+    "name": "Igreja dos Reis Magos em Nova Almeida",
+    "photo": "./assets/nova-almeida.webp",
+    "caption": "Igreja dos Reis Magos · Nova Almeida, Serra",
     "credit": {
-      "author": "Keila Sousa",
-      "source": "https://commons.wikimedia.org/wiki/File:ARTESANATO_NORDESTINO.jpg"
+      "author": "Ricardo Freitas",
+      "source": "https://commons.wikimedia.org/wiki/File:Igreja_dos_Reis_Magos-_Nova_Almeida_-_Serra_-_ES_-_Brasil_-_panoramio.jpg",
+      "license": "3.0"
     }
   },
+  "events": [
+    {
+      "name": "Empório Serra · Vila Natalina",
+      "location": "Parque da Cidade, Serra",
+      "schedule": "A partir das 18h, diariamente até 10 de janeiro de 2027",
+      "description": "Espaço permanente de comercialização de artesanato no parque, com presença na programação da Vila Natalina.",
+      "source": "https://www.serra.es.gov.br/noticias/vila-natalina-da-serra-e-opcao-de-lazer-para-toda-a-familia-neste-fim-de-semana"
+    },
+    {
+      "name": "Nova Almeida Gourmet",
+      "location": "Em frente à Igreja dos Reis Magos, Nova Almeida",
+      "schedule": "11 a 13 de dezembro de 2026 · entrada gratuita",
+      "description": "Festival com artesanato, agroindústria, gastronomia e música. Abertura na sexta às 18h, no sábado às 17h e no domingo às 12h.",
+      "source": "https://www.serra.es.gov.br/noticias/nova-almeida-gourmet-reune-sabores-cultura-e-musica"
+    }
+  ],
   "stores": [
     {
-      "id": "tucum-brasil",
-      "name": "Tucum Brasil",
-      "description": "Arte e joias de povos indígenas",
-      "website": "https://tucumbrasil.com/"
+      "id": "agda-matos",
+      "name": "Agda Matos",
+      "location": "Vila das Artes, Jacaraípe",
+      "description": "Bonecas e acessórios feitos com retalhos de tecido",
+      "website": "https://www.portaltemponovo.com.br/artesa-da-serra-promove-oficina-de-confeccao-de-bonecas-de-pano-em-nova-almeida/",
+      "websiteLabel": "Ver referência"
     },
     {
-      "id": "barro-ceramica",
-      "name": "BARRO Cerâmica",
-      "location": "São Paulo, SP",
-      "description": "Cerâmica utilitária e decorativa",
-      "website": "https://ceramicabarro.com.br/loja/"
+      "id": "ceramica-da-vila",
+      "name": "Ateliê Cerâmica da Vila",
+      "location": "Vila das Artes, Jacaraípe",
+      "description": "Cerâmica artesanal de Áurea Brandão",
+      "website": "https://www.portaltemponovo.com.br/vila-das-artes-promove-feira-com-oficinas-gratuitas-e-apresentacao-de-violino-na-serra/",
+      "websiteLabel": "Ver referência"
     },
     {
-      "id": "ponto-e-arte",
-      "name": "Ponto e Arte",
-      "location": "Salvador, BA",
-      "description": "Crochê para mesa posta e decoração",
-      "website": "https://lojadeartesanato.com.br/pontoearte"
+      "id": "espaco-ecoternura",
+      "name": "Espaço Ecoternura",
+      "location": "Vila das Artes, Jacaraípe",
+      "description": "Colagens com materiais naturais de Dida Áurea Thomé",
+      "website": "https://www.portaltemponovo.com.br/depois-de-16-meses-fechado-espaco-ecoternura-na-vila-das-artes-reabre-com-oficinas-gratuitas/",
+      "websiteLabel": "Ver referência"
     },
     {
-      "id": "cidfeitoamao",
-      "name": "Cidfeitoamao",
-      "location": "Belo Horizonte, MG",
-      "description": "Bolsas e peças de mesa em crochê",
-      "website": "https://lojadeartesanato.com.br/cidfeitoamao"
+      "id": "casa-de-pedra",
+      "name": "Casa de Pedra · Neusso Ribeiro",
+      "location": "São Francisco, Jacaraípe",
+      "description": "Esculturas e móveis autorais em madeira",
+      "website": "https://www.portaltemponovo.com.br/da-casa-de-pedra-composicoes-com-madeira-o-talento-de-neusso-ribeiro/",
+      "websiteLabel": "Ver referência"
     },
     {
-      "id": "atelier-solange-cardoso",
-      "name": "Atelier Solange Cardoso",
-      "description": "Bordados personalizados em bastidor",
-      "website": "https://artesanou.com.br/loja/atelier-solange-cardoso"
+      "id": "daniele-jorge-melo",
+      "name": "Daniele Jorge Melo",
+      "location": "Empório do Artesanato, Parque da Cidade",
+      "description": "Laços e acessórios",
+      "website": "https://www.serra.es.gov.br/noticias/vila-natalina-dobra-numero-de-empreendedores-participantes",
+      "websiteLabel": "Ver referência"
     }
   ],
   "pieces": [
     {
-      "id": "cesto-wii-yanomami",
-      "storeId": "tucum-brasil",
-      "name": "Cesto Wii Yanomami",
-      "category": "Cestaria",
-      "availability": "consulte",
+      "id": "bonecas-de-pano",
+      "storeId": "agda-matos",
+      "name": "Bonecas de pano",
+      "category": "Tecido",
+      "availability": "",
       "price": null,
-      "description": "Cesto de fibras naturais feito à mão por mulheres do povo Yanomami.",
+      "description": "Bonecas de Agda Matos feitas com retalhos reaproveitados, linhas, fitas e rendas.",
       "photo": "",
-      "source": "https://tucumbrasil.com/products/cesto-wii-yanomami-80"
+      "source": "https://www.portaltemponovo.com.br/artesa-da-serra-promove-oficina-de-confeccao-de-bonecas-de-pano-em-nova-almeida/",
+      "sourceLabel": "Ver fonte da peça"
     },
     {
-      "id": "caneca-azul",
-      "storeId": "barro-ceramica",
-      "name": "Caneca Azul",
+      "id": "pecas-de-ceramica",
+      "storeId": "ceramica-da-vila",
+      "name": "Cerâmica artesanal",
       "category": "Cerâmica",
-      "availability": "consulte",
+      "availability": "",
       "price": null,
-      "description": "Caneca azul da linha de cerâmica utilitária do ateliê.",
+      "description": "Trabalhos em barro de Áurea Brandão, do Ateliê Cerâmica da Vila, em Jacaraípe.",
       "photo": "",
-      "source": "https://ceramicabarro.com.br/loja/para-beber/caneca-azul-2/"
+      "source": "https://www.portaltemponovo.com.br/vila-das-artes-promove-feira-com-oficinas-gratuitas-e-apresentacao-de-violino-na-serra/",
+      "sourceLabel": "Ver fonte da peça"
     },
     {
-      "id": "bordado-de-fotografia",
-      "storeId": "atelier-solange-cardoso",
-      "name": "Bordado a partir de fotografia",
-      "category": "Bordado",
-      "availability": "consulte",
+      "id": "colagens-naturais",
+      "storeId": "espaco-ecoternura",
+      "name": "Colagens com elementos naturais",
+      "category": "Arte em papel",
+      "availability": "",
       "price": null,
-      "description": "Bordado personalizado feito a partir de uma fotografia.",
+      "description": "Composições em papel de Dida Áurea Thomé que usam fibras, folhas, sementes, areia e pequenos galhos.",
       "photo": "",
-      "source": "https://artesanou.com.br/produto/atelier-solange-cardoso/bordado-a-partir-de-fotografia--eternize-seus-momentos-7475/MTY4Njc2MQ=="
+      "source": "https://www.portaltemponovo.com.br/depois-de-16-meses-fechado-espaco-ecoternura-na-vila-das-artes-reabre-com-oficinas-gratuitas/",
+      "sourceLabel": "Ver fonte da peça"
     },
     {
-      "id": "bolsa-cintia",
-      "storeId": "cidfeitoamao",
-      "name": "Bolsa Cíntia",
-      "category": "Crochê",
-      "availability": "consulte",
+      "id": "esculturas-em-madeira",
+      "storeId": "casa-de-pedra",
+      "name": "Esculturas em madeira",
+      "category": "Madeira",
+      "availability": "",
       "price": null,
-      "description": "Bolsa de mão confeccionada em crochê com fio náutico.",
+      "description": "Esculturas de Neusso Ribeiro que aproveitam os vincos e as formas naturais da madeira.",
       "photo": "",
-      "source": "https://lojadeartesanato.com.br/cidfeitoamao/produto/bolsa-cintia"
+      "source": "https://www.portaltemponovo.com.br/da-casa-de-pedra-composicoes-com-madeira-o-talento-de-neusso-ribeiro/",
+      "sourceLabel": "Ver fonte da peça"
     },
     {
-      "id": "sousplat-branco-dourado",
-      "storeId": "ponto-e-arte",
-      "name": "Sousplat de crochê branco e dourado",
-      "category": "Crochê",
-      "availability": "consulte",
+      "id": "lacos-e-acessorios",
+      "storeId": "daniele-jorge-melo",
+      "name": "Laços e acessórios",
+      "category": "Acessórios",
+      "availability": "",
       "price": null,
-      "description": "Sousplat feito à mão para mesa posta, em branco com detalhe dourado.",
+      "description": "Trabalho da empreendedora serrana citado pela Prefeitura na programação da Vila Natalina de 2026.",
       "photo": "",
-      "source": "https://lojadeartesanato.com.br/pontoearte/produto/sousplat-de-croche-branco-com-fio-dourado-mesa-posta-de-natal-e-reveillon"
+      "source": "https://www.serra.es.gov.br/noticias/vila-natalina-dobra-numero-de-empreendedores-participantes",
+      "sourceLabel": "Ver fonte da peça"
     },
     {
-      "id": "vela-ceramica-waura",
-      "storeId": "tucum-brasil",
-      "name": "Vela aromática na cerâmica Waurá",
-      "category": "Cerâmica",
-      "availability": "consulte",
+      "id": "chaveiros-de-pano",
+      "storeId": "agda-matos",
+      "name": "Chaveiros de pano",
+      "category": "Tecido",
+      "availability": "",
       "price": null,
-      "description": "Vela aromática em recipiente de cerâmica feito por artesãs do povo Waurá.",
+      "description": "Acessórios de Agda Matos que retomam o tema das bonecas em tamanho menor.",
       "photo": "",
-      "source": "https://tucumbrasil.com/products/pote-de-ceramica-waura-9"
+      "source": "https://www.portaltemponovo.com.br/artesa-da-serra-promove-oficina-de-confeccao-de-bonecas-de-pano-em-nova-almeida/",
+      "sourceLabel": "Ver fonte da peça"
     },
     {
-      "id": "cumbuca-ocre",
-      "storeId": "barro-ceramica",
-      "name": "Cumbuca ocre pinceladas",
-      "category": "Cerâmica",
-      "availability": "consulte",
+      "id": "moveis-autorais",
+      "storeId": "casa-de-pedra",
+      "name": "Bancos e cadeiras em madeira",
+      "category": "Madeira",
+      "availability": "",
       "price": null,
-      "description": "Cumbuca de cerâmica em tom ocre com acabamento pincelado.",
+      "description": "Móveis autorais de Neusso Ribeiro que seguem os traçados da madeira.",
       "photo": "",
-      "source": "https://ceramicabarro.com.br/loja/para-servir/cumbuca-mostarda/"
-    },
-    {
-      "id": "bordado-coracao-com-flores",
-      "storeId": "atelier-solange-cardoso",
-      "name": "Bordado em bastidor: coração com flores",
-      "category": "Bordado",
-      "availability": "consulte",
-      "price": null,
-      "description": "Bordado em bastidor com desenho de coração anatômico e flores.",
-      "photo": "",
-      "source": "https://artesanou.com.br/produto/atelier-solange-cardoso/bordado-em-bastidor--coracao-humano-com-flores--frase-exclusiva-6365/MTY5NjU4Mw=="
-    },
-    {
-      "id": "sousplat-margarida",
-      "storeId": "cidfeitoamao",
-      "name": "Sousplat Margarida",
-      "category": "Crochê",
-      "availability": "consulte",
-      "price": null,
-      "description": "Sousplat redondo de crochê com borda em pétalas, em fio de poliéster.",
-      "photo": "",
-      "source": "https://lojadeartesanato.com.br/cidfeitoamao/produto/sousplat-margarida"
-    },
-    {
-      "id": "centro-de-mesa-coracoes-alados",
-      "storeId": "ponto-e-arte",
-      "name": "Centro de mesa Corações Alados",
-      "category": "Crochê",
-      "availability": "consulte",
-      "price": null,
-      "description": "Centro de mesa em crochê com desenho de corações e cerca de 90 cm de diâmetro.",
-      "photo": "",
-      "source": "https://lojadeartesanato.com.br/pontoearte/produto/centro-de-mesa-de-croche-coracoes-alados-90-cm-artesanal"
+      "source": "https://www.portaltemponovo.com.br/da-casa-de-pedra-composicoes-com-madeira-o-talento-de-neusso-ribeiro/",
+      "sourceLabel": "Ver fonte da peça"
     }
   ]
 }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4eb">
-  <meta name="description" content="Conheça as peças, os materiais e as formas de encomendar no catálogo do grupo.">
+  <meta name="description" content="Conheça artistas, ateliês, técnicas e feiras de artesanato da Serra, no Espírito Santo.">
   <title>Catálogo cultural</title>
   <link rel="stylesheet" href="./estilo.css">
 </head>
@@ -25,6 +25,7 @@
       <section id="hero" class="hero" aria-labelledby="group-name" hidden>
         <div class="hero-copy">
           <p id="demo" class="demo" hidden>Catálogo de demonstração</p>
+          <p id="location" class="location" hidden></p>
           <h1 id="group-name"></h1>
           <p id="about"></p>
           <a href="#pecas" class="button secondary">Conhecer as peças</a>
@@ -36,7 +37,7 @@
       </section>
 
       <section id="lojas" class="stores" aria-labelledby="stores-heading" hidden>
-        <h2 id="stores-heading">Lojas e ateliês</h2>
+        <h2 id="stores-heading">Artesãos e ateliês</h2>
         <div id="stores" class="store-grid"></div>
       </section>
 
@@ -45,13 +46,18 @@
           <h2 id="collection-heading">Peças do catálogo</h2>
           <div class="collection-controls">
             <label class="search"><span>Buscar peças</span><input id="search" type="search" placeholder="Nome, material ou técnica"></label>
-            <label id="store-field" class="search store-filter" hidden><span>Loja</span><select id="store-filter" aria-controls="grid"></select></label>
+            <label id="store-field" class="search store-filter" hidden><span>Artesão ou ateliê</span><select id="store-filter" aria-controls="grid"></select></label>
           </div>
         </div>
         <div id="categories" class="filters" aria-label="Categorias"></div>
         <p id="count" class="count" role="status"></p>
         <div id="grid" class="grid"></div>
         <p id="empty" class="feedback" hidden></p>
+      </section>
+
+      <section id="eventos" class="stores event-section" aria-labelledby="events-heading" hidden>
+        <h2 id="events-heading">Feiras e eventos locais</h2>
+        <div id="events" class="event-grid"></div>
       </section>
     </div>
   </main>
@@ -89,8 +95,9 @@
       <button id="print" class="button" type="button">Imprimir ou salvar PDF</button>
     </header>
     <article class="plaque">
-      <p>Conheça as peças de</p>
+      <p>Vitrine digital de artesanato</p>
       <h2 id="plaque-name"></h2>
+      <p id="plaque-location" hidden></p>
       <canvas id="qr" role="img" aria-label="QR Code do catálogo"></canvas>
       <p>Aponte a câmera do celular</p>
       <a id="plaque-url"></a>
